@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>For Muku 💌</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#fff1f5;--bg2:#f1e8ff;--ink:#5b3a55;--soft:#8a6a85;--card:rgba(255,255,255,.75);--pink:#f4a6c0;--hot:#e86a99;--lav:#c9b3f0;--paper:#fffaf3;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#2a1b2e;--bg2:#1f1a33;--ink:#fbe8f1;--soft:#d9bcd0;--card:rgba(70,45,80,.6);--paper:#3a2740}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+:focus:not(:focus-visible){outline:none}
+button,#env,#heart,.fl,#letter{outline:none}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;font-family:Quicksand,system-ui,sans-serif;color:var(--ink);background:linear-gradient(160deg,var(--bg1),var(--bg2));min-height:100vh;overflow-x:hidden;line-height:1.7}
+h1,h2,.script{font-family:'Dancing Script',cursive,serif;font-weight:600}
+#fx{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+.fl{position:absolute;bottom:-40px;opacity:0;animation:rise linear infinite;pointer-events:auto;cursor:pointer;user-select:none;will-change:transform}
+@keyframes rise{0%{transform:translateY(0) rotate(0);opacity:0}10%{opacity:.7}90%{opacity:.5}100%{transform:translateY(-110vh) rotate(40deg);opacity:0}}
+.tw{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;box-shadow:0 0 8px 2px var(--lav);animation:tw 3s ease-in-out infinite}
+@keyframes tw{50%{opacity:.1;transform:scale(.4)}}
+#intro{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:linear-gradient(160deg,var(--bg1),var(--bg2));transition:opacity 1s,transform 1s}
+#intro.out{opacity:0;transform:scale(1.08);pointer-events:none}
+#intro h1{font-size:clamp(2.4rem,9vw,4rem);margin:0 0 12px;animation:glow 3s ease-in-out infinite}
+@keyframes glow{50%{text-shadow:0 0 22px var(--pink)}}
+#intro p{max-width:360px;color:var(--soft);margin:0 0 28px}
+.btn{font:inherit;font-weight:600;border:0;border-radius:999px;padding:14px 26px;background:linear-gradient(135deg,var(--pink),var(--lav));color:#4a2a47;cursor:pointer;box-shadow:0 8px 24px rgba(232,106,153,.3);transition:transform .2s}
+.btn:active{transform:scale(.95)}
+@media(hover:hover){.btn:hover{transform:translateY(-3px)}}
+main{position:relative;z-index:2;max-width:640px;margin:0 auto;padding:40px 20px 100px;display:none}
+main.show{display:block;animation:fade 1.2s both}
+@keyframes fade{from{opacity:0;transform:translateY(20px)}}
+section{margin:0 0 90px;text-align:center}
+h2{font-size:clamp(1.9rem,7vw,2.6rem);margin:0 0 20px}
+#env{position:relative;width:min(300px,80vw);height:200px;margin:30px auto 10px;cursor:pointer;animation:bob 3.5s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+#env .b{position:absolute;inset:0;background:linear-gradient(135deg,#f9c5d8,#e3d2fa);border-radius:10px;box-shadow:0 12px 30px rgba(180,120,170,.3)}
+#env .f{position:absolute;left:0;right:0;top:0;height:110px;background:linear-gradient(135deg,#f4a6c0,#d7c0f5);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .7s;z-index:3;border-radius:10px 10px 0 0}
+#env .s{position:absolute;left:50%;top:84px;transform:translate(-50%,0);font-size:30px;z-index:4;transition:opacity .4s}
+#env.open{animation:none}
+#env.open .f{transform:rotateX(180deg);z-index:0}
+#env.open .s{opacity:0}
+.hint{color:var(--soft);font-size:.95rem}
+#letter{display:none;background:var(--paper);border-radius:18px;padding:28px 24px;text-align:left;box-shadow:0 14px 40px rgba(180,120,170,.25);border:1px solid rgba(244,166,192,.4);margin-top:30px}
+#letter.show{display:block;animation:fade .9s both}
+#letter h2{text-align:center;font-size:clamp(1.6rem,6vw,2.2rem)}
+#letter p{margin:0 0 14px;min-height:1.7em}
+.cur::after{content:'|';color:var(--hot);animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+#rest{display:none}
+#rest.show{display:block;animation:fade 1s both}
+.cards{display:grid;gap:14px}
+.card{background:var(--card);backdrop-filter:blur(6px);border-radius:16px;padding:18px;border:1px solid rgba(201,179,240,.5);opacity:0;transform:translateY(24px) scale(.97);transition:all .8s}
+.card.in{opacity:1;transform:none}
+.card:nth-child(odd){border-left:4px solid var(--pink)}.card:nth-child(even){border-left:4px solid var(--lav)}
+.opts{display:flex;flex-direction:column;gap:12px;align-items:center}
+.opts .btn{width:100%;max-width:340px}
+#resp{margin:26px auto 0;max-width:420px;min-height:80px;padding:18px;border-radius:16px;background:var(--card);font-size:1.1rem;display:none}
+#resp.show{display:block;animation:pop .6s both}
+@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.06)}100%{transform:scale(1);opacity:1}}
+#heart{font-size:90px;display:inline-block;animation:beat 1.6s ease-in-out infinite;filter:drop-shadow(0 0 18px #f48fb1);cursor:pointer}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.18)}30%{transform:scale(1)}45%{transform:scale(1.12)}}
+.fin p{max-width:480px;margin:16px auto}
+.sig{margin-top:34px;font-size:1.6rem;font-family:'Dancing Script',cursive,serif;line-height:1.4}
+#music{position:fixed;top:calc(env(safe-area-inset-top,0px) + 12px);right:12px;z-index:60;width:46px;height:46px;border-radius:50%;border:0;background:var(--card);backdrop-filter:blur(6px);font-size:20px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+#toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 28px);transform:translate(-50%,30px);z-index:70;background:var(--paper);color:var(--ink);padding:14px 20px;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.2);max-width:88vw;text-align:center;opacity:0;pointer-events:none;transition:all .5s}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+.burst{position:fixed;z-index:80;pointer-events:none;font-size:24px;animation:bu 1.6s ease-out forwards}
+@keyframes bu{to{transform:translate(var(--x),var(--y)) rotate(90deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div id="fx"></div>
+<button id="music" aria-label="Play music" title="Music">🎵</button>
+
+<div id="intro">
+  <h1>Hey Muku... 🥺❤️</h1>
+  <p>I made something for you. Before you judge me, just give me a minute.</p>
+  <button class="btn" id="open">Open this, Muku 💌</button>
+</div>
+
+<main id="main">
+  <section>
+    <h2>One tiny envelope</h2>
+    <div id="env" role="button" aria-label="Open the envelope"><div class="b"></div><div class="f"></div><div class="s">💌</div></div>
+    <p class="hint" id="hint">Tap the envelope ✨</p>
+    <div id="letter"><h2>A Little Apology For My Favourite Human</h2><div id="txt"></div></div>
+  </section>
+
+  <div id="rest">
+    <section>
+      <h2>In case I don’t say it enough...</h2>
+      <div class="cards">
+        <div class="card">You’re genuinely appreciated.</div>
+        <div class="card">Your presence matters.</div>
+        <div class="card">You deserve kindness, always.</div>
+        <div class="card">I’m grateful to have you as a friend.</div>
+        <div class="card">You are someone worth keeping in my life.</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Can I have a little forgiveness? 🥺</h2>
+      <div class="opts">
+        <button class="btn" data-k="0">You’re forgiven ❤️</button>
+        <button class="btn" data-k="1">I’ll think about it 🙄</button>
+        <button class="btn" data-k="2">You owe me chocolate first 🍫</button>
+      </div>
+      <div id="resp"></div>
+    </section>
+
+    <section class="fin">
+      <div id="heart">💗</div>
+      <h2 style="margin-top:20px">Whatever happens, I hope you never doubt that you’re appreciated, Muku.</h2>
+      <p>Friends like you aren’t easy to find, and I’d rather make things right than let my pride get in the way.</p>
+      <div class="sig">With love and a sincere apology,<br>Your annoying best friend. ❤️</div>
+      <p class="hint" style="margin-top:30px">psst... some of the floating hearts hold a secret 🤫</p>
+    </section>
+  </div>
+</main>
+<div id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const fx=$('#fx');
+// floating hearts + twinkles
+const em=['💗','💖','💕','✨','🤍','💜','⭐'];
+const secrets=['You’re honestly one of the best parts of my days. 🌷','Fun fact: I rehearsed this apology like 10 times. 😅','You make people feel safe around you. Never lose that. 💫','I’m really glad you exist, Muku. 💗','Okay, you found a secret! Free hug owed. 🤗','Your laugh is top-tier, just saying. ✨'];
+for(let i=0;i<14;i++){
+  const s=document.createElement('span');s.className='fl';s.textContent=em[i%em.length];
+  s.style.cssText=`left:${Math.random()*92}%;font-size:${16+Math.random()*18}px;animation-duration:${12+Math.random()*12}s;animation-delay:${-Math.random()*20}s`;
+  s.onclick=e=>{e.stopPropagation();toast(secrets[Math.floor(Math.random()*secrets.length)]);burst('💖',6,e.clientX,e.clientY)};
+  fx.appendChild(s);
+}
+for(let i=0;i<18;i++){const t=document.createElement('i');t.className='tw';t.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${Math.random()*3}s`;fx.appendChild(t)}
+
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),3800)}
+function burst(e,n,x,y){x=x??innerWidth/2;y=y??innerHeight/2;for(let i=0;i<n;i++){const b=document.createElement('span');b.className='burst';b.textContent=e;b.style.left=x+'px';b.style.top=y+'px';b.style.setProperty('--x',(Math.random()*240-120)+'px');b.style.setProperty('--y',(Math.random()*-260-30)+'px');document.body.appendChild(b);setTimeout(()=>b.remove(),1700)}}
+
+// music (soft synthesized, starts only on tap)
+let ac,mi,playing=false,step=0;
+const notes=[261.6,329.6,392,440,392,329.6,293.7,349.2,440,523.3,440,392];
+function tone(f,d,v){const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.4);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.1)}
+function tick(){tone(notes[step%notes.length],3.2,.05);if(step%4===0)tone(notes[step%notes.length]/2,5,.04);step++}
+const au=new Audio('music.mp3');au.loop=true;au.volume=.6;let file=true;
+function synth(on){
+  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)()}catch(e){return toast('Music isn’t supported here 🥲')}
+  if(on){ac.resume();tick();mi=setInterval(tick,1700)}else clearInterval(mi);
+}
+$('#music').onclick=()=>{
+  playing=!playing;$('#music').textContent=playing?'⏸️':'🎵';
+  if(file){if(playing){au.play().catch(()=>{file=false;synth(true)})}else au.pause()}
+  else synth(playing);
+};
+
+// open
+$('#open').onclick=()=>{$('#intro').classList.add('out');$('#main').classList.add('show');setTimeout(()=>$('#intro').remove(),1100)};
+
+// letter
+const paras=["Dear Muku,","I know I might have said or done things that made you feel hurt, and honestly, that’s something I don’t feel good about.","I’m genuinely sorry if I ever made you feel unappreciated, disrespected or sad. You never deserved to feel that way, especially because of someone who’s supposed to be your friend.","Sometimes I joke around, say things without thinking, or fail to realise how my words might affect someone. But that doesn’t make it okay.","I want you to know that I never intended to make you feel small or question your worth.","You’re my best girl friend, Muku, and your friendship means more to me than I probably express.","I’m not making this website to force you to forgive me. I just wanted to make an effort, acknowledge where I went wrong and remind you that I genuinely value you.","I’m sorry, Muku. ❤️"];
+let started=false,skip=false;
+$('#env').onclick=async()=>{
+  if(started)return;started=true;
+  $('#env').classList.add('open');$('#hint').style.display='none';
+  await new Promise(r=>setTimeout(r,700));
+  $('#letter').classList.add('show');
+  const box=$('#txt');
+  for(const t of paras){
+    const p=document.createElement('p');p.className='cur';box.appendChild(p);
+    if(skip){p.textContent=t;p.className='';continue}
+    for(const ch of t){if(skip){p.textContent=t;break}p.textContent+=ch;await new Promise(r=>setTimeout(r,ch==='.'||ch===','?160:22))}
+    p.className='';p.scrollIntoView({block:'nearest',behavior:'smooth'});
+    await new Promise(r=>setTimeout(r,skip?0:450));
+  }
+  $('#rest').classList.add('show');
+  setTimeout(()=>$('#rest').scrollIntoView({behavior:'smooth'}),900);
+  document.querySelectorAll('.card').forEach(c=>io.observe(c));
+};
+$('#letter').onclick=()=>{skip=true};
+
+const io=new IntersectionObserver(es=>es.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('in'),i*150);io.unobserve(e.target)}}),{threshold:.3});
+
+// forgiveness
+const R=[["THANK YOU MUKU!! 😭❤️ I promise to do better.","💖",28],["Fair enough. I’ll be here patiently waiting. 🥺","🥺",8],["Chocolate? Say less. Consider it a friendship tax. 😂","🍫",22]];
+document.querySelectorAll('[data-k]').forEach(b=>b.onclick=e=>{
+  const [m,em,n]=R[b.dataset.k],r=$('#resp');
+  r.classList.remove('show');void r.offsetWidth;r.textContent=m;r.classList.add('show');
+  const q=b.getBoundingClientRect();burst(em,n,q.left+q.width/2,q.top);
+});
+$('#heart').onclick=e=>{toast('You clicked the big heart: that means you’re stuck with me. 😌💗');burst('💗',14,e.clientX,e.clientY)};
+</script>
+</body>
+</html>
